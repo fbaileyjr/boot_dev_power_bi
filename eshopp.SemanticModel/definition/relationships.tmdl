@@ -1,0 +1,5 @@
+relationship ac9f8ae3-f5a0-4b04-8ccd-56e5f7eb5ae3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customers.customer_signup_date
+	toColumn: LocalDateTable_7058b95e-f995-450a-8cb9-ec4a7a47782b.Date
+

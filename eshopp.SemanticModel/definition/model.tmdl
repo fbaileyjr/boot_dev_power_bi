@@ -11,5 +11,11 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["customers"]
+
+ref table customers
+ref table DateTableTemplate_897a08db-baaf-4a65-b444-44194cd1461b
+ref table LocalDateTable_7058b95e-f995-450a-8cb9-ec4a7a47782b
+
 ref cultureInfo en-US
 
