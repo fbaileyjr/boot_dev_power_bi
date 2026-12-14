@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
-        "y": 840.87702310545149
+        "x": 379.06004643473466,
+        "y": 949.63045142708984
       },
       "nodes": [
         {
           "location": {
             "x": 200.71064452142858,
-            "y": 1852.3702845765906
+            "y": 2278.1107700612247
           },
           "nodeIndex": "customers",
           "nodeLineageTag": "2c69338f-cf16-4f25-bffd-70a3ed96c488",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 59.916029589015636,
-            "y": 1053.8716517791117
+            "y": 1479.6121372637456
           },
           "nodeIndex": "website_sessions",
           "nodeLineageTag": "d07c7d3d-0f65-4745-b57c-de0aa3f72f6e",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 718.21330914105647,
-            "y": 1439.9302734109242
+            "y": 1865.670758895558
           },
           "nodeIndex": "sales",
           "nodeLineageTag": "f04dc7fe-ecb3-4dda-98ae-f441ed52bba9",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 1380.7385881348139,
-            "y": 1067.291643404862
+            "y": 1493.0321288894959
           },
           "nodeIndex": "dates",
           "nodeLineageTag": "496c2bdb-0433-4906-b3ae-e218b4aac2f0",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 1269.5399692944175,
-            "y": 1797.0808593126051
+            "y": 2222.8213447972389
           },
           "nodeIndex": "products",
           "nodeLineageTag": "c8c1c5d9-cfba-4872-aa6e-448088f65f35",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 721.44807480996394,
-            "y": 851.48097096926756
+            "y": 1277.2214564539013
           },
           "nodeIndex": "stores",
           "nodeLineageTag": "490e037e-5ddc-4f37-8097-4018d68e46f6",
@@ -85,6 +85,19 @@
             "width": 234
           },
           "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1604.8225585457983,
+            "y": 950.18514228829531
+          },
+          "nodeIndex": "geographies",
+          "nodeLineageTag": "95198b99-dd4e-4109-a432-69212d413fad",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -5,6 +5,14 @@ table website_sessions
 		formatString: 0
 		lineageTag: 2a36c7a5-d5bf-4615-800c-1c365fb4b7a0
 
+	measure target_quality_score = 50
+		formatString: 0
+		lineageTag: 696f1cdf-7a39-4409-adc7-18ef5bc4a286
+
+	measure max_quality_score = 100
+		formatString: 0
+		lineageTag: 689676a7-85ee-4ce6-9d72-ebb0bd0189d7
+
 	column session_id
 		dataType: string
 		lineageTag: 33c8dfa6-500f-44f9-80e8-69edd60a2591

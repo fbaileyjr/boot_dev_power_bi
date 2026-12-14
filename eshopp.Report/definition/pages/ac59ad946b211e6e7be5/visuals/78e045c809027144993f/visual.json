@@ -114,39 +114,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "999872c6b071f905d1b9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "customers"
-              }
-            },
-            "Property": "customer_payment_type"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "154c44b28e6b18f65ebb",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "customers"
-                  }
-                },
-                "Property": "customer_id"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "e85faf71e99d34b10430",
         "field": {
           "Column": {

@@ -4,10 +4,10 @@
   "position": {
     "x": 970,
     "y": 0,
-    "z": 1,
+    "z": 1000,
     "height": 1080,
     "width": 950,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -90,79 +90,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e7db520e95199fad62fb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "sales"
-              }
-            },
-            "Property": "total_units_sold"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5dfe7968dcc583c6c8d4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "customers"
-              }
-            },
-            "Property": "customer_avg_age"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d9898013fdfe5c8b3702",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "sales"
-              }
-            },
-            "Property": "revenue_in_feb"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "56fa3d98dba7a8df2817",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "stores"
-              }
-            },
-            "Property": "oldest_store_open_date"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "be30a2aa2f9d18ad9712",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "website_sessions"
-              }
-            },
-            "Property": "session_quality_score_avg_scaled"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
