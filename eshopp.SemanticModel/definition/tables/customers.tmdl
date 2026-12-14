@@ -1,11 +1,16 @@
 table customers
 	lineageTag: 2c69338f-cf16-4f25-bffd-70a3ed96c488
 
+	measure customer_avg_age = AVERAGE(customers[customer_age])
+		lineageTag: 98518686-34c7-4c1e-84b8-ff152fe943f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column customer_id
 		dataType: int64
 		formatString: 0
 		lineageTag: e9acd693-5b61-49f3-86c3-af80d27c59ca
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic

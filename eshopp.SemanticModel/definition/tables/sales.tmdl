@@ -1,0 +1,136 @@
+table sales
+	lineageTag: f04dc7fe-ecb3-4dda-98ae-f441ed52bba9
+
+	measure total_revenue = SUM(sales[discounted_price])
+		lineageTag: 20da8bc4-0a72-483c-a862-3713c9386023
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_units_sold = SUM(sales[sale_quantity])
+		formatString: 0
+		lineageTag: 78e013ee-8fe0-4df4-894b-e0d7ede8b9f3
+
+	measure revenue_in_feb =
+			
+			CALCULATE(
+			    sales[total_revenue],
+			    DATESINPERIOD (dates[date], DATE(2025, 2, 1), 27,DAY)
+			)
+		formatString: 0
+		lineageTag: b37f0750-b752-47f0-93b8-8525884d2036
+
+	column sale_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 881ffa5b-5b33-477d-aee1-99c69a0d528f
+		summarizeBy: sum
+		sourceColumn: sale_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f7ab366d-dba0-4942-bee6-620a253a4548
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b31f39-6b68-4c61-970a-ce622da6a3df
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 498efd7a-77f1-4ec4-bcbd-10ce2e0b0e48
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 99e13fc9-2bba-4d1b-abfe-9601a0b0e604
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1356d88c-6beb-4a6a-82da-1a78c7a10feb
+		summarizeBy: sum
+		sourceColumn: sale_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_discount
+		dataType: double
+		lineageTag: 35b79b6c-6e62-467a-8d64-f79634b8c1ca
+		summarizeBy: sum
+		sourceColumn: sale_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price = sales[sale_quantity] * RELATED(products[product_list_price])
+		lineageTag: cd02d604-a234-4466-8ba2-4fa26f9be631
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discounted_price = sales[price] * (1 - sales[sale_discount])
+		lineageTag: 94e673fb-de5a-4e81-9b6c-ee28c6cf3d7a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bulk_order = IF(sales[sale_quantity] > 3, TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 16f049e6-4af5-41fd-990c-b33774c0ff14
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_size =
+			
+			SWITCH(
+			    TRUE,
+			    sales[discounted_price] < 100, "Tiny",
+			    sales[discounted_price] < 200, "Mid",
+			    "Massive"
+			)
+		lineageTag: a1e22429-ed58-4564-ad41-52ae8ccb2941
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ghost\Documents\dataviz-project\sales.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sale_id", Int64.Type}, {"date_id", Int64.Type}, {"customer_id", Int64.Type}, {"product_id", Int64.Type}, {"store_id", Int64.Type}, {"sale_quantity", Int64.Type}, {"sale_discount", type number}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"sale_id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -9,13 +9,21 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
-annotation PBI_QueryOrder = ["customers"]
+annotation PBI_QueryOrder = ["customers","website_sessions","sales","dates","products","stores"]
 
 ref table customers
 ref table DateTableTemplate_897a08db-baaf-4a65-b444-44194cd1461b
 ref table LocalDateTable_7058b95e-f995-450a-8cb9-ec4a7a47782b
+ref table website_sessions
+ref table LocalDateTable_adfa6f03-fd13-4bf9-937b-4d8118580362
+ref table sales
+ref table dates
+ref table LocalDateTable_e94f9a0b-8331-45af-a867-cdb3400d04dd
+ref table products
+ref table stores
+ref table LocalDateTable_8b41747f-eab5-4ce7-a64b-0c95bd21509e
 
 ref cultureInfo en-US
 

@@ -3,3 +3,42 @@ relationship ac9f8ae3-f5a0-4b04-8ccd-56e5f7eb5ae3
 	fromColumn: customers.customer_signup_date
 	toColumn: LocalDateTable_7058b95e-f995-450a-8cb9-ec4a7a47782b.Date
 
+relationship 54187ac8-30d0-48a2-96eb-ef6833970fc8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: website_sessions.session_date
+	toColumn: LocalDateTable_adfa6f03-fd13-4bf9-937b-4d8118580362.Date
+
+relationship AutoDetected_083ec3f6-f6cf-46d0-9eb2-d437ede14585
+	fromColumn: website_sessions.customer_id
+	toColumn: customers.customer_id
+
+relationship AutoDetected_a8395fbb-def5-417c-83c0-d1d3a999aaa8
+	fromColumn: sales.customer_id
+	toColumn: customers.customer_id
+
+relationship cb714bb4-6f32-48d2-a685-d57d08bbf058
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dates.date
+	toColumn: LocalDateTable_e94f9a0b-8331-45af-a867-cdb3400d04dd.Date
+
+relationship AutoDetected_9d8b2a98-ebac-4d73-9a29-56fb43bd8ba6
+	fromColumn: sales.date_id
+	toColumn: dates.date_id
+
+relationship 1cf64bfe-e3a0-44e5-8abe-6c9ea02f620c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: stores.store_open_date
+	toColumn: LocalDateTable_8b41747f-eab5-4ce7-a64b-0c95bd21509e.Date
+
+relationship AutoDetected_5a557e4b-3698-4ffc-b11a-75c0a500edf9
+	fromColumn: website_sessions.store_id
+	toColumn: stores.store_id
+
+relationship AutoDetected_895a6917-a232-44c4-9e69-8f2cbc191586
+	fromColumn: sales.store_id
+	toColumn: stores.store_id
+
+relationship e60bc287-624c-be89-db9e-50128a0514b6
+	fromColumn: sales.product_id
+	toColumn: products.product_id
+
